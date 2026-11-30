@@ -49,8 +49,30 @@ function getTime(date) {
  * '03 Dec 1995 00:12:00 UTC' => 'Sunday'
  * '2024-01-30T00:00:00.000Z' => 'Tuesday'
  */
-function getDayName(/* date */) {
-  throw new Error('Not implemented');
+function getDayName(date) {
+  const day = new Date(date).getUTCDay();
+  if (day === 0) {
+    return 'Sunday';
+  }
+  if (day === 1) {
+    return 'Monday';
+  }
+  if (day === 2) {
+    return 'Tuesday';
+  }
+  if (day === 3) {
+    return 'Wednesday';
+  }
+  if (day === 4) {
+    return 'Thursday';
+  }
+  if (day === 5) {
+    return 'Friday';
+  }
+  if (day === 6) {
+    return 'Saturday';
+  }
+  return 'not today';
 }
 
 /**
